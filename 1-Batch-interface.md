@@ -1,4 +1,4 @@
-## 1. General information
+## 1.1. General information
 
 To run the analysis in the batch mode, use RuleKit JAR package (see Release tab for download):
 ```
@@ -22,7 +22,7 @@ where *experiments.xml* is an XML file with experimental setting description. Th
 </experiment>
 ```
 
-## 2. Parameter set definition
+## 1.2. Parameter set definition
 
 This section allows user to specify induction parameters. The package enables testing multiple parameter sets in a single run. The definition of a single parameter is presented below. Every parameter has its default value, thus only selected may be specified by the user. 
 
@@ -46,14 +46,14 @@ where:
 * `min_rule_covered` - positive integer representing minimum number of previously uncovered examples to be covered by a new rule (positive examples for classification problems); default: 5,
 * `max_uncovered_fraction` - floating-point number from [0,1] interval representing maximum fraction of examples that may remain uncovered by the rule set; default: 0,
 * `max_growing` - non-negative integer representing maximum number of conditions which can be added to the rule in the growing phase (use this parameter for large datasets if execution time is prohibitive); 0 indicates no limit; default: 0,
-* `induction_measure`/`pruning_measure`/`voting_measure` - name of the [rule quality measure](#41-rule-quality) used during growing/pruning/voting (ignored in the survival analysis where log-rank statistics is used); default: *Correlation*, 
+* `induction_measure`/`pruning_measure`/`voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the survival analysis where log-rank statistics is used); default: *Correlation*, 
 * `user_induction_equation`/`user_pruning_equation`/`user_voting_equation` - equation of user-defined quality measure; applies only when the corresponding measure parameter has value *UserDefined*; the equation must be a mathematical expression with *p, n, P, N* literals (elements of confusion matrix), operators, numbers, and library functions (sin, log, etc.).
 * `ignore_missing` - boolean telling whether missing values should be ignored (by default, a missing value of given attribute is always considered as not fulfilling the condition build upon that attribute); default: false. 
 
-Additional parameters concerning user-guided generation of rules are described [in this section](#6-user-guided-induction). 
+Additional parameters concerning user-guided generation of rules are described [in this section](./6-User-guided-induction). 
 
 
-## 3. Dataset definition
+## 1.3. Dataset definition
 
 Definition of a dataset has the following form. 
 
@@ -101,7 +101,7 @@ The `training` section allows generating models on specified training sets. It c
 * `in_file` - full path to the training file (in ARFF, CSV, XLS format),
 * `model_file` - name of the output model file (without full path); for each parameter set, a separate model is generated under location *<out_directory>/<parameter_set name>/<model_file>*.
 
-The `report_file` is created for each parameter set under *<out_directory>/<parameter_set name>/<report_file>* location. It contains a common text report for all training files: rule sets, model characteristics, detailed coverage information, training set prediction quality, KM-estimators (for survival problems), etc. Details on its content can be found [here](#51-training-report).
+The `report_file` is created for each parameter set under *<out_directory>/<parameter_set name>/<report_file>* location. It contains a common text report for all training files: rule sets, model characteristics, detailed coverage information, training set prediction quality, KM-estimators (for survival problems), etc. Details on its content can be found [here](./5-Output-files#51-training-report).
 
 ### Prediction section
 
@@ -110,12 +110,12 @@ The `prediction` section allows making predictions on specified testing sets usi
 * `test_file` - full path to the testing file (in ARFF, CSV, XLS format),
 * `predictions_file` - output data file with predictions (without full path); for each parameter set, a prediction is generated under location *<out_directory>/<parameter_set name>/<predictions_file>*.
 
-The `performance_file` is created for each parameter set under *<out_directory>/<parameter_set name>/<performance_file>* location. It contains a common CSV report for all testing files with values of performance measures. [In this section](#52-prediction-performance-report) one can find all the information concerning performance report.
+The `performance_file` is created for each parameter set under *<out_directory>/<parameter_set name>/<performance_file>* location. It contains a common CSV report for all testing files with values of performance measures. [In this section](./5-Output-files#52-prediction-performance-report) one can find all the information concerning performance report.
  
 
-## 4. Example
+## 1.4. Example
 
-Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset in is split in train and test parts and can be found [here](data/deals).
+Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset in is split in train and test parts and can be found [here](../data/deals).
 
 Let the user be interested in two parameter sets:
 * *mincov = 5* with *RSS* measure used for growing, pruning, and voting,
@@ -188,7 +188,7 @@ In the prediction phase, previously-generated models are applied on the specifie
 * *./results-seismic-bumps/mincov=8, Entropy_User_C2/deals-pred.arff*
 * *./results-seismic-bumps/mincov=8, Entropy_User_C2/performance.csv*  
 
-The complete experiment definition in the XML format is available [here](examples/classification-deals.xml). 
+The complete experiment definition in the XML format is available [here](../examples/classification-deals.xml). 
 
 Presented aproach can be easily suited to cross-validation experiment with existing splits by specifying multiple `train` and `predict` sections . E.g., let us assume the following scheme:
 * trainig sets: *deals-train-1.arff*, *deals-train-2.arff*, ..., *deals-train-10.arff*,
