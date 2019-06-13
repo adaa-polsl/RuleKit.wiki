@@ -1,5 +1,3 @@
-# 6. User-guided induction
-
 RuleKit suite allows user-guided rule induction which follows the scheme introduced by the GuideR algorithm (Sikora et al, 2019). The user's knowledge is specified by the following parameters:
 
 ```xml
@@ -78,6 +76,6 @@ User's guided induction may also be executed from RapidMiner plugin and R packag
 | Figure 6.1. RapidMiner wizard for specifying user's rules, preferred conditions/attributes, and forbidden conditions/attributes.  |
 
 The XML experimental files for test cases discussed in the GuideR paper can be found [here](examples). The investigated datasets are:
-* [*seismic-bumps*](data/seismic-bumps) - forecasting high energy seismic bumps in coal mines,
-* [*methane*](data/methane) - predicting methane concentration in a coal mine,
-* [*bmt*](data/bmt) - analyzing factors contributing to the patients’ survival following bone marrow transplants. 
+* [*seismic-bumps*](../tree/master/data/seismic-bumps) - forecasting high energy seismic bumps in coal mines,
+* [*methane*](../tree/master/data/methane) - predicting methane concentration in a coal mine,
+* [*bmt*](../tree/master/data/bmt) - analyzing factors contributing to the patients’ survival following bone marrow transplants. 

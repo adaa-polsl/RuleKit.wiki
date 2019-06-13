@@ -115,7 +115,7 @@ The `performance_file` is created for each parameter set under *<out_directory>/
 
 ## 1.4. Example
 
-Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset in is split in train and test parts and can be found [here](../tree/master/data/data/deals).
+Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset in is split in train and test parts and can be found [here](../tree/master/data/deals).
 
 Let the user be interested in two parameter sets:
 * *mincov = 5* with *RSS* measure used for growing, pruning, and voting,

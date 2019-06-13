@@ -1,5 +1,3 @@
-# 5. Output files
-
 During training phase, RuleKit produces following types of files:
 * a model file (one per each training set) that can be applied in the prediction stage,
 * a text report (common for all training files).
@@ -76,7 +74,7 @@ time, entire-set, r1, r2, r3, r4, r5,
 55.0, 0.9047619047619048, 0.9159663865546219,1.0,0.9133858267716537,0.975609756097561,0.6499999999999999,
 56.0, 0.8988095238095238, 0.9159663865546219,1.0,0.9133858267716537,0.9634146341463414,0.6499999999999999,
 ```
-The last element of the report are [model indicators](#42-model-characteristics) followed by the [performance metrices](#43-performance-metrices) evaluated on the training set. The contents of this section depends on the investigated problem.  
+The last element of the report are [model indicators](./4-Quality-and-evaluation#42-model-characteristics) followed by the [performance metrices](./4-Quality-and-evaluation#43-performance-metrices) evaluated on the training set. The contents of this section depends on the investigated problem.  
 ```
 Model characteristics:
 time_total_s: 13.829900798
