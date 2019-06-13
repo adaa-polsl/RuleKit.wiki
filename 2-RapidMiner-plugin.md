@@ -19,7 +19,7 @@ The former operator allows inducing various typles of rule models. It is a Rapid
 
 The metadata are crucial for proper operation as they define available GUI parameters and induction algorithm to be used.
 
-The *RuleKit Performance* operator allows assesing the model. It conforms to the standart *Performance* RM operator, thus it  contains *labelled data* and *performance* inputs. The former allows calculating various [performance metrices](./4-Quality-and-evaluation#43-performance-metrices) on the predicted data, the latter can be used to capture [model characteristics](#42-model-characteristics) returned by the *RuleKit Generator*. 
+The *RuleKit Performance* operator allows assesing the model. It conforms to the standart *Performance* RM operator, thus it  contains *labelled data* and *performance* inputs. The former allows calculating various [performance metrices](./4-Quality-and-evaluation#43-performance-metrices) on the predicted data, the latter can be used to capture [model characteristics](./4-Quality-and-evaluation#42-model-characteristics) returned by the *RuleKit Generator*. 
 
 ## 2.3. Example
 
