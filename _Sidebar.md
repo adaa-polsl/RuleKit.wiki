@@ -1,10 +1,10 @@
 # Table of contents
 
 1. [Batch interface](./Batch-interface)
-    1. [General information](#11-general-information)
-    2. [Parameter set definition](#12-parameter-set-definition)
-    3. [Dataset definition](#13-dataset-definition)
-    4. [Example](#14-example)
+    1. [General information](./Batch-interface#1-general-information)
+    2. [Parameter set definition](./Batch-interface#2-parameter-set-definition)
+    3. [Dataset definition](./Batch-interface#3-dataset-definition)
+    4. [Example](./Batch-interface#4-example)
 2. [RapidMiner plugin](#2-rapidminer-plugin)
 	1. [Installation](#21-installation)
 	2. [Usage](#22-usage)
