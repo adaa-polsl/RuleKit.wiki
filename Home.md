@@ -5,6 +5,7 @@ Rule-based models are often used for data analysis as they combine interpretabil
 RuleKit provides all the functionalities included in our previous packages:
 * [LR-Rules](https://github.com/adaa-polsl/LR-Rules) (Sikora et al, 2017) for survival rules induction,
 * [GuideR](https://github.com/adaa-polsl/GuideR) (Wróbel et al, 2019) for user-guided induction.
+
 As these packages are no longer updated, please use RuleKit instead. 
 
 

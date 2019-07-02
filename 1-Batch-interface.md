@@ -155,7 +155,7 @@ The corresponding dataset definition is as follows:
 ```xml
 <dataset>
 	<label>Future Customer</label>
-	<out_directory>./results-deals</out_directory>		
+	<out_directory>./results-minimal/deals</out_directory>		
 	<training>  
 		<report_file>training.log</report_file>           		
 		<train>
@@ -177,93 +177,18 @@ The corresponding dataset definition is as follows:
 In the training phase, RuleKit generates a subdirectory in the output directory for every investigated parameter set. 
 Each of these subdirectories contains models (one per training file) and a common text report. 
 Therefore, the following files are produced as a result of the training:
-* *./results-seismic-bumps/mincov=5, RSS/deals.mdl*
-* *./results-seismic-bumps/mincov=5, RSS/training.log*
-* *./results-seismic-bumps/mincov=8, Entropy_User_C2/deals.mdl*
-* *./results-seismic-bumps/mincov=8, Entropy_User_C2/training.log*
+* *./results-minimal/deals/mincov=5, RSS/deals.mdl*
+* *./results-minimal/deals/mincov=5, RSS/training.log*
+* *./results-minimal/deals/mincov=8, Entropy_User_C2/deals.mdl*
+* *./results-minimal/deals/mincov=8, Entropy_User_C2/training.log*
 
 In the prediction phase, previously-generated models are applied on the specified testing sets producing the following files:
-* *./results-seismic-bumps/mincov=5, RSS/deals-pred.arff*
-* *./results-seismic-bumps/mincov=5, RSS/performance.csv*
-* *./results-seismic-bumps/mincov=8, Entropy_User_C2/deals-pred.arff*
-* *./results-seismic-bumps/mincov=8, Entropy_User_C2/performance.csv*  
+* *./results-minimal/deals/mincov=5, RSS/deals-pred.arff*
+* *./results-minimal/deals/mincov=5, RSS/performance.csv*
+* *./results-minimal/deals/mincov=8, Entropy_User_C2/deals-pred.arff*
+* *./results-minimal/deals/mincov=8, Entropy_User_C2/performance.csv*  
 
-The complete experiment definition in the XML format is available [here](../tree/master/examples/classification-deals.xml). 
+The complete experiment definition in the XML format is available in [minimal-deals.xml](../tree/master/examples/minimal-deals.xml) file. 
 
-Presented aproach can be easily suited to cross-validation experiment with existing splits by specifying multiple `train` and `predict` sections . E.g., let us assume the following scheme:
-* trainig sets: *deals-train-1.arff*, *deals-train-2.arff*, ..., *deals-train-10.arff*,
-* testing sets: *deals-test-1.arff*, *deals-test-2.arff*, ..., *deals-test-10.arff*,
+Presented aproach can be easily suited to cross-validation experiment with existing splits by specifying multiple `train` and `predict` sections. The example can be seen in [guider-seismic-bumps.xml](../tree/master/examples/guider-seismic-bumps.xml) file. The problem concerns forecasting high energy seismic bumps in coal mines. Note, that since the dataset is large and there are several parameter sets to be investigated (including [user-guided](./6-User-guided-induction)), this example may take long time to finish.
 
-The corresponding dataset definition is as follows:
-
-```xml
-<dataset>
-     <label>class</label>
-     <out_directory>./results-deals</out_directory>		
-    
-    <training>  
-         <report_file>training.log</report_file>           		
-         <train>
-             <in_file>../data/deals/deals-train-0.arff</in_file>               	
-             <model_file>deals-0.mdl</model_file> 
-         </train>
-		 
-		 <train>
-             <in_file>../data/deals/deals-train-1.arff</in_file>               	
-             <model_file>deals-1.mdl</model_file> 
-         </train>
-         ...
-		 <train>
-             <in_file>../data/deals/deals-train-9.arff</in_file>               		
-             <model_file>deals-9.mdl</model_file>  
-         </train>
-    </training>
-    
-    <prediction>
-     	<performance_file>performance.csv</performance_file>  
-         <predict>
-             <model_file>deals-0.mdl</model_file>      	
-             <test_file>../data/deals/deals-test-0.arff</test_file>            			
-             <predictions_file>deals-pred-0.arff</predictions_file>  	  
-         </predict>
-		 
-		  <predict>
-             <model_file>deals-1.mdl</model_file>      	
-             <test_file>../data/deals/deals-test-1.arff</test_file>            			
-             <predictions_file>deals-pred-1.arff</predictions_file>  	  
-         </predict>
-		 ...
-	 
-		<predict>
-             <model_file>deals-9.mdl</model_file>      	
-             <test_file>../data/deals/deals-test-9.arff</test_file>            			
-             <predictions_file>deals-pred-9.arff</predictions_file>   	
-         </predict>
-    </prediction>
-    
-</dataset>
-```
-
-The following files are produced as a result of the training:
-* *./results-deals/mincov=5, RSS/deals-0.mdl*
-* *./results-deals/mincov=5, RSS/deals-1.mdl*
-* *...*
-* *./results-deals/mincov=5, RSS/deals-9.mdl*
-* *./results-deals/mincov=5, RSS/training.log*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-0.mdl*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-1.mdl*
-* *...*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-9.mdl*
-* *./results-deals/mincov=8, Entropy_User_C2/training.log*
-
-and prediction:
-* *./results-deals/mincov=5, RSS/deals-pred-0.arff*
-* *./results-deals/mincov=5, RSS/deals-pred-1.arff*
-* *...*
-* *./results-deals/mincov=5, RSS/deals-pred-9.arff*
-* *./results-deals/mincov=5, RSS/performance.csv*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-pred-0.arff*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-pred-1.arff*
-* *...*
-* *./results-deals/mincov=8, Entropy_User_C2/deals-pred-9.arff*
-* *./results-deals/mincov=8, Entropy_User_C2/performance.csv*   
