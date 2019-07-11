@@ -8,7 +8,7 @@ in *adaa.analytics.rules* directory of this repository. The JAR file will be pla
 
 To run the analysis, execute the following command:
 ```
-java -jar *rulekit-\<version\>-all.jar* experiments.xml
+java -jar *rulekit-<version>-all.jar* experiments.xml
 ```
 where *experiments.xml* is an XML file with experimental setting description. The batch mode allows investigating multiple datasets with many induction parameters. The general XML structure is as follows:
 
