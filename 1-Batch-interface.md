@@ -1,8 +1,14 @@
 ## 1.1. General information
 
-To run the analysis in the batch mode, use RuleKit JAR package (see Release tab for download):
+In order to use batch mode, please download *rulekit-\<version\>-all.jar* file from the [releases](../releases) folder. Alternatively, one can build the package from the sources. For this purpose run
 ```
-java -jar RuleKit experiments.xml
+gradlew -b build-new.gradle rjar
+```
+in *adaa.analytics.rules* directory of this repository. The JAR file will be placed in *adaa.analytics.rules/build/libs* subdirectory.
+
+To run the analysis, execute the following command:
+```
+java -jar *rulekit-\<version\>-all.jar* experiments.xml
 ```
 where *experiments.xml* is an XML file with experimental setting description. The batch mode allows investigating multiple datasets with many induction parameters. The general XML structure is as follows:
 
@@ -115,7 +121,7 @@ The `performance_file` is created for each parameter set under *<out_directory>/
 
 ## 1.4. Example
 
-Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset in is split in train and test parts and can be found [here](../tree/master/data/deals).
+Here we present how to prepare the XML experiment file for an example classification analysis. The investigated dataset named *deals* concerns a problem of predicting whether a person making a purchase will be a future customer. The entire dataset is split in train and test parts and can be found [here](../tree/master/data/deals).
 
 Let the user be interested in two parameter sets:
 * *mincov = 5* with *RSS* measure used for growing, pruning, and voting,
