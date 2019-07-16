@@ -2,7 +2,7 @@
 
 In order to use RuleKit RapidMiner plugin, download *rulekit-\<version\>-rmbundle.zip* file from the [releases](../releases) folder. The archive contains RapidMiner 9.3 bundled with the plugin. The bundle can be also built from the sources by running
 ```
-gradlew -b build-new.gradle rmbundle
+gradlew -b build.gradle rmbundle
 ```
 in *adaa.analytics.rules* directory. The output archive will be stored in *adaa.analytics.rules/build/distributions*. After unpacking ZIP file, please execute *RapidMiner-Studio.bat* (Windows) or *RapidMiner-Studio.sh* (Linux) script. 
 

@@ -2,7 +2,7 @@
 
 In order to use batch mode, please download *rulekit-\<version\>-all.jar* file from the [releases](../releases) folder. Alternatively, one can build the package from the sources. For this purpose run
 ```
-gradlew -b build-new.gradle rjar
+gradlew -b build.gradle rjar
 ```
 in *adaa.analytics.rules* directory of this repository. The JAR file will be placed in *adaa.analytics.rules/build/libs* subdirectory.
 
