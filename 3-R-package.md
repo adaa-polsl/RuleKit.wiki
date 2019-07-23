@@ -1,5 +1,11 @@
 ## 3.1. Installation
 
+RuleKit is compatible with R 3.3.x or later. To build the package, please download the *rulekit-\<version\>-all.jar* file from the [releases](releases) folder and copy it to the *./r-package/inst/java/* directory of the repository. Then, open *./r-package/rulekit.Rproj* project under RStudio environment. Install all required dependencies:
+```
+install.packages(c('RWeka','XML','caret','rprojroot','devtools'))
+``` 
+and build the package. The appropiate version of RTools will be downloaded automatically, if it is not present at the target platform. RuleKit will be installed under default R package directory.
+
 ## 3.2. Usage
 After installation, the package is imported with `library(adaa.rules)` command. Input datasets have to be in the form of standard R data frames with colums and rows representing variables and examples, respectively. 
 
