@@ -1,6 +1,6 @@
 ## 3.1. Installation
 
-RuleKit is compatible with R 3.3.x or later. To build the package, please download the *rulekit-\<version\>-all.jar* file from the [releases](releases) folder and copy it to the *./r-package/inst/java/* directory of the repository. Then, open *./r-package/rulekit.Rproj* project under RStudio environment. Install all required dependencies:
+RuleKit is compatible with R 3.3.x or later. To build the package, please download the *rulekit-\<version\>-all.jar* file from the [releases](../releases) folder and copy it to the *./r-package/inst/java/* directory of the repository. Then, open *./r-package/rulekit.Rproj* project under RStudio environment. Install all required dependencies:
 ```
 install.packages(c('RWeka','XML','caret','rprojroot','devtools'))
 ``` 
