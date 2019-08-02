@@ -1,16 +1,21 @@
 ## 1.1. General information
 
-In order to use batch mode, please download *rulekit-\<version\>-all.jar* file from the [releases](../releases) folder. Alternatively, one can build the package from the sources. For this purpose run
+In order to use batch mode, please download *rulekit-\<version\>-all.jar* file from the [releases](../releases) folder. Alternatively, one can build the package from the sources by running the following commands in the *adaa.analytics.rules* directory of this repository. 
+Windows:
 ```
 gradlew -b build.gradle rjar
 ```
-in *adaa.analytics.rules* directory of this repository. The JAR file will be placed in *adaa.analytics.rules/build/libs* subdirectory.
+Linux:
+```
+./gradlew -b build.gradle rjar
+```
+The JAR file will be placed in *adaa.analytics.rules/build/libs* subdirectory.
 
 To run the analysis, execute the following command:
 ```
 java -jar *rulekit-<version>-all.jar* experiments.xml
 ```
-where *experiments.xml* is an XML file with experimental setting description. The batch mode allows investigating multiple datasets with many induction parameters. The general XML structure is as follows:
+where *experiments.xml* is an XML file with experimental setting description. Ignore the SLF4J warning reported on the console - it does not affect the procedure. The batch mode allows investigating multiple datasets with many induction parameters. The general XML structure is as follows:
 
 ```xml
 </experiment>
