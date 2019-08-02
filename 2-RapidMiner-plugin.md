@@ -9,7 +9,7 @@ Linux:
 ```
 ./gradlew -b build.gradle rmbundle
 ```
-The output archive will be stored in *adaa.analytics.rules/build/distributions*. After unpacking ZIP file, please execute *RapidMiner-Studio.bat* (Windows) or *RapidMiner-Studio.sh* (Linux) script. 
+The output archive will be stored in *adaa.analytics.rules/build/distributions*. After unpacking ZIP file, please execute *RapidMiner-Studio.bat* (Windows) or *RapidMiner-Studio.sh* (Linux) script. Note, that the archive built under Windows may not work on Linux due to different new line characters in the shell script. The opposite situation is not the problem, though. In the releases we provide the archive that works under both systems. 
 
 ## 2.2. Usage
 
@@ -30,7 +30,7 @@ The *RuleKit Performance* operator allows assesing the model. It conforms to the
 
 ## 2.3. Example
 
-In the following subsection we show an example regression analysis with a use of RuleKit RapidMiner plugin. The investigated dataset is named *methane* and concerns the problem of predicting methane concentration in a coal mine. The set is split into separate testing and training parts distributed in ARFF format ([download](../tree/master/data/methane)). For demonstration needs, a smaller version of these datasets suffixed with *-minimal* have been provided. The analysis is divided into two parts: data preparation and main processing. Corresponding RapidMiner processes  [preparation.rmp](../tree/master/examples/preparation.rmp) and [regression.rmp](../tree/master/examples/regression.rmp) are presented in Figure 2.1 and 2.2.
+In the following subsection we show an example regression analysis with a use of RuleKit RapidMiner plugin. The investigated dataset is named *methane* and concerns the problem of predicting methane concentration in a coal mine. The set is split into separate testing and training parts distributed in ARFF format ([download](../tree/master/data/methane)). For demonstration needs, a smaller version of these datasets suffixed with *-minimal* have been provided. The analysis is divided into two parts: data preparation and main processing. Corresponding RapidMiner processes  [preparation.rmp](../tree/master/examples/preparation.rmp) and [regression.rmp](../tree/master/examples/regression.rmp) are presented in Figure 2.1 and 2.2. The processes can be imported to RapidMiner (*File &rarr; Import Process...*) and executed (*Play* button).
 
 The role of the preparation process is to add metadata to the sets and store them in the RM format (RapidMiner does not support metadata for ARFF files). Since *Read ARFF* operator is no longer provided by some RapidMiner revisions, we distribute its version from RapidMiner 5 as the element of RuleKit. After reading ARFF file, the *Set Role* operator is used for setting *MM116_pred* as the label attribute (in the survival analysis, a *survival_time* role has to be additionally assigned to some other attribute). Then, the sets are saved in the RapidMiner local repository with *Store* operators.
 
