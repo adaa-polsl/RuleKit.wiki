@@ -1,4 +1,8 @@
-RuleKit was implemented in Java 1.8 programming language on the basis of RapidMiner API. Therefore, it extends the Rapidminer class hierarchy. The main classes provided by our library are `ExpertRuleGenerator` which inherits from RapidMiner `AbstractLearner` and ` RulePerformanceEvaluator` derived from `AbstractPerformanceEvaluator`. In the following example we present employing RuleKit API for performing classification analysis on [*deals*](../tree/master/data/deals) dataset, which concerns a problem of predicting whether a person making a purchase will be a future customer. The set is divided into separate training (*deals-train.arff*) and testing (*deals-test.arff*) subsets. 
+RuleKit was implemented in Java 1.8 programming language on the basis of RapidMiner API. Therefore, it extends the Rapidminer class hierarchy. The main classes provided by our library are `ExpertRuleGenerator` which inherits from RapidMiner `AbstractLearner` and ` RulePerformanceEvaluator` derived from `AbstractPerformanceEvaluator`. 
+
+# Running an experiment
+
+In the following example we present employing RuleKit API for performing classification analysis on [*deals*](../tree/master/data/deals) dataset, which concerns a problem of predicting whether a person making a purchase will be a future customer. The set is divided into separate training (*deals-train.arff*) and testing (*deals-test.arff*) subsets. 
 
 The analysis is preceded by importing all neccessary RuleKit and Rapidminer packages:
 ```java
@@ -107,4 +111,56 @@ System.out.print(model);
 ```
 
 The entire Java file can be found [here](../tree/master/adaa.analytics.rules/src/main/java/adaa/analytics/rules/consoles/APITestConsole.java).  
+
+# Developing a new algorithm
+
+The base class of all rule induction algorithms which work according to separate-and-conquer heuristic is `AbstractSeparateAndConquer` class contained in `adaa.analytics.rules.logic.induction` package.In the package there are three non-abstract classes derived from it which allow generation of classification, regression, and survival rules:
+
+*  `ClassificationSnC`,
+*  `RegressionSnC`,
+*  `SurvivalSnC`.
+
+These classes represent general algorithm pipelines and require additional objects describing how to grow and prune a single rule. These are contained in:
+
+* `ClassificationFinder`,
+* `RegressionFinder`,
+* `SurvivalFinder`,
+
+classes, all derived from `AbstractFinder`. 
+
+In order to develop a new induction algorithm, one can derive directly from `AbstractSeparateAndConquer` class or use existing separate and conquer scheme and provide own finder module derived from `AbstractFinder` (or use both). All aforementioned classes have variants which take into account user's knowledge:
+
+*  `ClassificationExpertSnC`,
+*  `RegressionExpertSnC`,
+*  `SurvivalExpertSnC`. 
+*  `ClassificationExpertFinder`,
+*  `RegressionExpertFinder`,
+*  `SurvivalExpertFinder`.
+
+They can be derived when user-guided induction is required (note, that if none is specified, they just invoke base class members). 
+
+After implementing own induction algorithm, one has to integrate it into `adaa.analytics.rules.operator.ExpertRuleGenerator` class. In `learn()` method, there is a piece of code reponsible for creating proper algorithm variants (classification/regression/survival) depending on the type of the input data:
+
+```java
+if (exampleSet.getAttributes().findRoleBySpecialName(SurvivalRule.SURVIVAL_TIME_ROLE) != null) {
+    // survival problem
+    params.setInductionMeasure(new LogRank());
+    params.setPruningMeasure(new LogRank());
+    params.setVotingMeasure(new LogRank());
+    finder = new SurvivalLogRankExpertFinder(params);
+    snc = new SurvivalLogRankExpertSnC((SurvivalLogRankExpertFinder)finder, params, knowledge);
+} else if (exampleSet.getAttributes().getLabel().isNominal()) {
+    // expert mode in classification problems
+    finder = new ClassificationExpertFinder(params, knowledge);
+    snc = new ClassificationExpertSnC((ClassificationExpertFinder)finder, params, knowledge);
+} else {
+    // expert mode in regression problems
+    finder = new RegressionExpertFinder(params);
+    snc = new RegressionExpertSnC((RegressionExpertFinder)finder, params, knowledge);
+}
+``` 
+
+This fragment can be modified by adding newly-implemented algorithm (e.g., on the basis of the value of some parameter of the operator).
+
+
  
