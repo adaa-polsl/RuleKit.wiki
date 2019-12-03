@@ -1,6 +1,6 @@
 RuleKit was implemented in Java 1.8 programming language on the basis of RapidMiner API. Therefore, it extends the Rapidminer class hierarchy. The main classes provided by our library are `ExpertRuleGenerator` which inherits from RapidMiner `AbstractLearner` and ` RulePerformanceEvaluator` derived from `AbstractPerformanceEvaluator`. 
 
-# Running an experiment
+## 7.1. Running an experiment
 
 In the following example we present employing RuleKit API for performing classification analysis on [*deals*](../tree/master/data/deals) dataset, which concerns a problem of predicting whether a person making a purchase will be a future customer. The set is divided into separate training (*deals-train.arff*) and testing (*deals-test.arff*) subsets. 
 
@@ -112,7 +112,7 @@ System.out.print(model);
 
 The entire Java file can be found [here](../tree/master/adaa.analytics.rules/src/main/java/adaa/analytics/rules/consoles/APITestConsole.java).  
 
-# Developing a new algorithm
+## 7.2. Developing a new algorithm
 
 The base class of all rule induction algorithms which work according to separate-and-conquer heuristic is `AbstractSeparateAndConquer` class contained in `adaa.analytics.rules.logic.induction` package.In the package there are three non-abstract classes derived from it which allow generation of classification, regression, and survival rules:
 

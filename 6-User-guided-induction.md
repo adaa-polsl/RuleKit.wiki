@@ -1,6 +1,6 @@
 RuleKit suite allows user-guided rule induction which follows the scheme introduced by the [GuideR](https://www.sciencedirect.com/science/article/abs/pii/S0950705119300802?dgcid=coauthor) algorithm (Sikora et al, 2019). 
 
-# Defining user's knowledge
+## 6.1. Defining user's knowledge
 
 The user's knowledge is specified by the following parameters:
 
@@ -79,7 +79,7 @@ User's guided induction may also be executed from RapidMiner plugin and R packag
 |:--:| 
 | Figure 6.1. RapidMiner wizard for specifying user's rules, preferred conditions/attributes, and forbidden conditions/attributes.  |
 
-# Examples from GuideR paper
+## 6.2. Examples from GuideR paper
 
 The datasets investigated in GuideR study are:
 * classification: [*seismic-bumps*](../tree/master/data/seismic-bumps) - forecasting high energy seismic bumps in coal mines,
@@ -88,7 +88,7 @@ The datasets investigated in GuideR study are:
 
 In the following subsections we present all examined guided-induction scenarios with relevant XML parameters. The entire XML experimental files for test cases discussed in the GuideR paper can be found [here](../tree/master/examples). 
 
-## Classification
+### Classification
 
 **guided-c1** The model consists of two initial rules:
 *  **IF** *gimpuls* < 750 **THEN** *class* = 0
@@ -214,7 +214,7 @@ In the following subsections we present all examined guided-induction scenarios 
 **guided-c6** Attributes from *nbumps* family as well as *senergy*, *maxenergy*, and *seismic* are forbidden: analogous to guided-c5.
 
 
-## Regression
+### Regression
 
 **guided-r1** The model contains *PD* = 0 and *PD* = 1 conditions, both appearing in three rules:
 	 	
