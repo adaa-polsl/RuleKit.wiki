@@ -27,3 +27,4 @@
 7. [Library API](./7-Library-API)
 	1.	[Running an experiment](./7-Library-API#71-running-an-experiment)
 	2.	[Developing a new algorithm](./7-Library-API#72-developing-a-new-algorithm)
+8. [Empirical results](./8-Empirical-results)
