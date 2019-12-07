@@ -1,6 +1,6 @@
 RuleKit was implemented in Java 1.8 programming language on the basis of RapidMiner API. Therefore, it extends the Rapidminer class hierarchy. The main classes provided by our library are `ExpertRuleGenerator` which inherits from RapidMiner `AbstractLearner` and ` RulePerformanceEvaluator` derived from `AbstractPerformanceEvaluator`. 
 
-The JavaDoc documentation for RuleKit can be found [here](./javadoc/index.html)
+The JavaDoc documentation for RuleKit can be found  [here](../tree/master/javadoc/index.html) 
 
 ## 7.1. Running an experiment
 

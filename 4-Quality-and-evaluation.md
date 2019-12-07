@@ -114,8 +114,7 @@ In binary classification problems some additional metrices are computed :
 * `normalized_absolute_error` - absolute error normalized by the error simply predicting the average of the actual values, ![](https://chart.googleapis.com/chart?cht=tx&chf=bg,s,00000000&chl={\sum_i(|label_i-predicted_i|)}{\quad}/{\quad}{\sum_i(|\overline{label}-predicted_i|)})
 * `squared_error` - ![](https://chart.googleapis.com/chart?cht=tx&chf=bg,s,00000000&chl=\sum_i{(label_i-predicted_i)^2}{\quad}/{\quad}%23examples)
 * `root_mean_squared_error` - ![](https://chart.googleapis.com/chart?cht=tx&chf=bg,s,00000000&chl=\sqrt{\sum_i{(label_i-predicted_i)^2}{\quad}/{\quad}%23examples})
-* `root_relative_squared_error` - the total squared error made relative to what the error would have been
- * if the prediction had been the average of the absolute value, ![](https://chart.googleapis.com/chart?cht=tx&chf=bg,s,00000000&chl=\sqrt{{\sum_i(label_i-predicted_i)^2}{\quad}/{\quad}{\sum_i(\overline{label}-predicted_i)^2}})
+* `root_relative_squared_error` - the total squared error made relative to what the error would have been if the prediction had been the average of the absolute value, ![](https://chart.googleapis.com/chart?cht=tx&chf=bg,s,00000000&chl=\sqrt{{\sum_i(label_i-predicted_i)^2}{\quad}/{\quad}{\sum_i(\overline{label}-predicted_i)^2}})
 * `correlation` - empirical corelation coefficient *r* between label and prediction,
 * `squared_correlation` - the square of the empirical corellation coefficient *r* between label and prediction.
 
