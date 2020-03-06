@@ -10,7 +10,7 @@ As these packages are no longer updated, please use RuleKit instead.
 
 # Prerequisites
 
-The software requires Java Development Kit in version 11 to work properly. In Windows one can download the installer from Oracle webpage. In Linux, a system package manager should be used instead. For instance, in Ubuntu 18.04 execute the following command:
+The software requires Java Development Kit in version 8 to work properly. In Windows one can download the installer from Oracle webpage. In Linux, a system package manager should be used instead. For instance, in Ubuntu 16.04 execute the following command:
 ```
 sudo apt-get install default-jdk
 ``` 
