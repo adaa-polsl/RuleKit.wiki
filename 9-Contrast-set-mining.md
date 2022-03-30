@@ -15,7 +15,7 @@ RuleKit includes an algorithm for contrast set (CS) identification [](). Current
 </parameter_set>
 ```
 
-Parameter meaning (symbols from the paper are given in parentheses):
+Parameter meaning (symbols from the RuleKit-CS paper are given in parentheses):
 * `induction_measure` / `pruning_measure` / `voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the regression/survival analysis where special measure is used); recommended: *Correlation*, 
 * `mincov_all` (minsupp-all) - a minimum positive support of a contrast set (p/P). The special value of -1 indicates metainduction with the parameter values used in the paper: (0.8, 0.5, 0.2, 0.1), recommended: -1, 
 * `mincov_new` (minsupp-new) - a minimum positive support of a contrast set calculated w.r.t. to previously uncovered examples (p<sub>new</sub>/P); recommended: 0.1,
@@ -45,13 +45,13 @@ In the case of traditional contrast sets, a group attribute must be the same as 
 </dataset>
 ```
 
-In the case of regression problems, there is a discrete group attribute and a continous label:
+For regression problems, one need to specify a discrete group attribute and a continous label:
 
 ```xml
 <dataset>
 	<label>class</label>
 	<contrast_attribute>group</contrast_attribute>
-		<out_directory>./regression/final/plastic</out_directory>
+	<out_directory>./regression/final/plastic</out_directory>
 	<training>
 		<report_file>plastic.train.log</report_file>
 		<train>
@@ -63,7 +63,7 @@ In the case of regression problems, there is a discrete group attribute and a co
 </dataset>
 ```
 
-In the case of survival problems, there is a discrete group attribute, a binary survival status (label), and a continous survival time:
+When analyzing survival data, the following attributes are needed: a discrete group attribute, a binary survival status (label), and a continous survival time.
 
 ```xml
 <dataset>
@@ -81,3 +81,5 @@ In the case of survival problems, there is a discrete group attribute, a binary 
 	</training>
 </dataset>
 ```
+
+The XML file defining synthetic experiments from the RuleKit-CS manuscript can be found [here](../tree/master/examples/cs-toy.xml).
