@@ -1,4 +1,8 @@
-RuleKit includes an algorithm for contrast set (CS) identification [](). Currently, the mode is available only through [XML batch interface](./1-Batch-interface) by specifying the following parameters:
+RuleKit includes an algorithm for contrast set (CS) identification [](). Currently, the mode is available only through [XML batch interface](./1-Batch-interface).
+
+## Parameter set definition
+
+Below we present an example [parameter set](./1-Batch-interface#12-parameter-set-definition) suitable for contrast set mining:
 
 ```xml
 <parameter_set name="Contrast set mining">		
@@ -15,14 +19,16 @@ RuleKit includes an algorithm for contrast set (CS) identification [](). Current
 </parameter_set>
 ```
 
-Parameter meaning (symbols from the RuleKit-CS paper are given in parentheses):
+Parameter meaning (symbols from the RuleKit-CS manuscript are given in parentheses):
 * `induction_measure` / `pruning_measure` / `voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the regression/survival analysis where special measure is used); recommended: *Correlation*, 
-* `mincov_all` (minsupp-all) - a minimum positive support of a contrast set (p/P). The special value of -1 indicates metainduction with the parameter values used in the paper: (0.8, 0.5, 0.2, 0.1), recommended: -1, 
+* `mincov_all` (minsupp-all) - a minimum positive support of a contrast set (p/P). The special value of -1 indicates metainduction with the parameter values used in the study: (0.8, 0.5, 0.2, 0.1), recommended: -1, 
 * `mincov_new` (minsupp-new) - a minimum positive support of a contrast set calculated w.r.t. to previously uncovered examples (p<sub>new</sub>/P); recommended: 0.1,
 * `max_neg2pos` - a maximum ratio of negative to positive supports (nP/pN); recommended: 0.5,
 * 'max_passes_count` (max-passes) - a maximum number of sequential covering passes for a single minsupp-all; recommended: 5,
 * `penalty_strength` (s) - penalty strength; recommended: 0.5,
 * `penalty_saturation` - the value of p<sub>new</sub>/P at which penalty reward saturates; recommended: 0.2. 
+
+## Dataset definition
 
 In order to enable contrast set mining, one need to specify `contrast_attribute` tag in the [data set description](./1-Batch-interface#13-dataset-definition) which indicates the group attribute. Note, that `prediction` section in the contrast set mining is ignored, thus it can be ommited.
 
@@ -82,4 +88,7 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 </dataset>
 ```
 
-The XML file defining synthetic experiments from the RuleKit-CS manuscript can be found [here](../tree/master/examples/cs-toy.xml).
+## Dataset availability and experiments
+
+All the data sets ivestigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
+The XML file defining synthetic experiments is also [available](../tree/master/examples/cs-toy.xml).
