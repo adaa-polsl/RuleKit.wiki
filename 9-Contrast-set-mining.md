@@ -1,4 +1,4 @@
-RuleKit includes an algorithm for contrast set (CS) identification [](). Currently, the mode is available only through [XML batch interface](./1-Batch-interface).
+RuleKit includes an algorithm for contrast set (CS) identification [Gudyś et al, 2022](https://doi.org/10.48550/arXiv.2204.00497). Currently, the mode is available only through [XML batch interface](./1-Batch-interface).
 
 ## Parameter set definition
 
@@ -92,3 +92,8 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 
 All the data sets ivestigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
 The XML file defining synthetic experiments is also [available](../tree/master/examples/cs-toy.xml).
+
+## References
+
+[Gudyś, A, Sikora, M, Wróbel, Ł (2022) Separate and conquer heuristic allows robust mining of contrast sets from various types of data,  	
+https://doi.org/10.48550/arXiv.2204.00497](https://doi.org/10.48550/arXiv.2204.00497)
