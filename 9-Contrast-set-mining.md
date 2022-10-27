@@ -9,7 +9,7 @@ Below we present an example [parameter set](./1-Batch-interface#12-parameter-set
 	<param name="induction_measure">Correlation</param>
 	<param name="pruning_measure">Correlation</param>
 	<param name="voting_measure">Correlation</param>
-	<param name="mincov_all">-1</param>
+	<param name="mincov_all">0.8 0.5 0.2 0.1</param>
 	<param name="mincov_new">0.1</param>
 	<param name="maxcov_negative">0.5</param>
 	<param name="max_passes_count">5</param>
@@ -21,7 +21,7 @@ Below we present an example [parameter set](./1-Batch-interface#12-parameter-set
 
 Parameter meaning (symbols from the RuleKit-CS manuscript are given in parentheses):
 * `induction_measure` / `pruning_measure` / `voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the regression/survival analysis where special measure is used); recommended: *Correlation*, 
-* `mincov_all` (minsupp-all) - a minimum positive support of a contrast set (p/P). The special value of -1 indicates metainduction with the parameter values used in the study: (0.8, 0.5, 0.2, 0.1), recommended: -1, 
+* `mincov_all` (minsupp-all) - a minimum positive support of a contrast set (p/P). When multiple values are specified, a metainduction is performed; recommended sequence: 0.8, 0.5, 0.2, 0.1, 
 * `mincov_new` (minsupp-new) - a minimum positive support of a contrast set calculated w.r.t. to previously uncovered examples (p<sub>new</sub>/P); recommended: 0.1,
 * `max_neg2pos` - a maximum ratio of negative to positive supports (nP/pN); recommended: 0.5,
 * 'max_passes_count` (max-passes) - a maximum number of sequential covering passes for a single minsupp-all; recommended: 5,
@@ -91,7 +91,7 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 ## Dataset availability and experiments
 
 All the data sets ivestigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
-The XML file defining synthetic experiments is also [available](../tree/master/examples/cs-toy.xml).
+The XML file defining synthetic experiments is also [available](../tree/master/examples/contrast-sets/cs-toy.xml).
 
 ## References
 
