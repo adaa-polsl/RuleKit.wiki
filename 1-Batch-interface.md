@@ -39,7 +39,7 @@ This section allows user to specify induction parameters. The package enables te
 
 ```xml
 <parameter_set name="paramset_1">
-  	<param name="mincov_new">...</param>
+  	<param name="min_rule_covered">...</param>
   	<param name="max_uncovered_fraction">...</param>
 	<param name="max_growing">...</param>
   	<param name="induction_measure">...</param>
@@ -54,7 +54,7 @@ This section allows user to specify induction parameters. The package enables te
 
 where:
 
-* `mincov_new` (old name: `min_rule_covered`) - a minimum number (or fraction, if value < 1.0) of previously uncovered examples to be covered by a new rule (positive examples for classification problems); default: 5,
+* `min_rule_covered` (aliases: `minsupp_new`, `mincov_new`) - a minimum number (or fraction, if value < 1.0) of previously uncovered examples to be covered by a new rule (positive examples for classification problems); default: 5,
 * `max_uncovered_fraction` - floating-point number from [0,1] interval representing maximum fraction of examples that may remain uncovered by the rule set; default: 0,
 * `max_growing` - non-negative integer representing maximum number of conditions which can be added to the rule in the growing phase (use this parameter for large datasets if execution time is prohibitive); 0 indicates no limit; default: 0,
 * `induction_measure`/`pruning_measure`/`voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the survival analysis where log-rank statistics is used); default: *Correlation*, 
@@ -73,7 +73,7 @@ Definition of a dataset has the following form.
      <label>...</label>							
      <weight>...</weight>                       
      <survival_time>...</survival_time>
-	 <contrast_attribute>...</contrast_attribute>
+     <contrast_attribute>...</contrast_attribute>
      <ignore>...</ignore>	 
      <out_directory>...</out_directory>		 
     
@@ -82,7 +82,7 @@ Definition of a dataset has the following form.
 	  <train>
              <in_file>...</in_file>            
              <model_file>...</model_file>
-			 <model_csv>...</model_csv>			 
+	     <model_csv>...</model_csv>			 
          </train>
          ...
     </training>
@@ -116,7 +116,7 @@ The general dataset properties are:
 The `training` section allows generating models on specified training sets. It consists of the `report_file` field and any number of `train` subsections. Each `train` subsection is defined by:
 * `in_file` - full path to the training file (in ARFF, CSV, XLS format),
 * `model_file` - output binary model file (without full path); for each parameter set, a separate model is generated under location *<out_directory>/<parameter_set name>/<model_file>*,
-* `model_file` - output tabular model file (without full path); the table contains a list of rules with some additional statistics; for each parameter set, a separate model is generated under location *<out_directory>/<parameter_set name>/<model_csv>*.
+* `model_csv` - output tabular model file (without full path); the table contains a list of rules with some additional statistics; for each parameter set, a separate model is generated under location *<out_directory>/<parameter_set name>/<model_csv>*.
 
 The `report_file` is created for each parameter set under *<out_directory>/<parameter_set name>/<report_file>* location. It contains a common text report for all training files: rule sets, model characteristics, detailed coverage information, training set prediction quality, KM-estimators (for survival problems), etc. Details on its content can be found [here](./5-Output-files#51-training-report).
 
