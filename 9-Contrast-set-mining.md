@@ -91,7 +91,7 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 ## Dataset availability and experiments
 
 All the data sets ivestigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
-The XML file defining synthetic experiments is also [available](../tree/master/examples/contrast-sets/cs-toy.xml).
+The XML file defining synthetic experiments is also [available](../tree/master/examples/contrast-sets/toy.xml).
 
 ## References
 
