@@ -96,7 +96,7 @@ The XML files defining experiments from the paper are also available in [example
 ```
 java -jar rulekit-<version>-all.jar <experiments.xml>
 ```
-with `<experiments-xml>` being the XML file names for particular experiment.
+with `<experiments-xml>` being an XML file name for a particular experiment.
 
 ## References
 
