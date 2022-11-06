@@ -91,7 +91,12 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 ## Dataset availability and experiments
 
 All the data sets investigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
-The XML file defining synthetic experiments is also [available](../tree/master/examples/contrast-sets/toy.xml).
+The XML files defining experiments from the paper are also available in [examples/contrast-sets](../tree/master/examples/contrast-sets) repository folder. In order to reproduce the analyses, please copy the RuleKit jar file into that folder and run
+
+```
+java -jar rulekit-<version>-all.jar <experiments.xml>
+```
+with `<experiments-xml>` being the XML file names for particular experiment.
 
 ## References
 
