@@ -49,6 +49,10 @@ This section allows user to specify induction parameters. The package enables te
 	<param name="user_pruning_equation">...</param>
 	<param name="user_voting_equation">...</param>
 	<param name="ignore_missing">...</param>
+	<param name="select_best_candidate">...</param>
+	<param name="complementary_conditions">...</param>
+	<param name="mean_based_regression">...</param>
+	<param name="control_apriori_precision">...</param>
 </parameter_set>
 ```    
 
@@ -59,7 +63,11 @@ where:
 * `max_growing` - non-negative integer representing maximum number of conditions which can be added to the rule in the growing phase (use this parameter for large datasets if execution time is prohibitive); 0 indicates no limit; default: 0,
 * `induction_measure`/`pruning_measure`/`voting_measure` - name of the [rule quality measure](./4-Quality-and-evaluation#41-rule-quality) used during growing/pruning/voting (ignored in the survival analysis where log-rank statistics is used); default: *Correlation*, 
 * `user_induction_equation`/`user_pruning_equation`/`user_voting_equation` - equation of user-defined quality measure; applies only when the corresponding measure parameter has value *UserDefined*; the equation must be a mathematical expression with *p, n, P, N* literals (elements of confusion matrix), operators, numbers, and library functions (sin, log, etc.).
-* `ignore_missing` - boolean telling whether missing values should be ignored (by default, a missing value of given attribute is always considered as not fulfilling the condition build upon that attribute); default: false. 
+* `ignore_missing` - boolean telling whether missing values should be ignored (by default, a missing value of given attribute is always considered as not fulfilling the condition built upon that attribute); default: false. 
+* `select_best_candidate` - if enabled, the rule of highest quality is returned as a result of growing (instead of the fully grown rule); default: false.
+* `complementary_conditions` - if enabled, complementary conditions in the form `a = !{value}` for nominal attributes are supported; default: false.
+* `mean_based_regression` - enable fast induction of mean-based regression rules instead of default median-based; default: false.
+* `control_apriori_precision` - when inducing classification rules, verify if candidate precision is higher than apriori precision of the investigated class; default: false.  
 
 Additional parameters concerning user-guided generation of rules are described [in this section](./6-User-guided-induction). 
 
