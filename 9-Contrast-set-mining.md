@@ -90,7 +90,7 @@ When analyzing survival data, the following attributes are needed: a discrete gr
 
 ## Dataset availability and experiments
 
-All the data sets investigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). 
+All the data sets investigated in the RuleKit-CS study can be downloaded from [here](../tree/master/data/contrast-sets). This location also contains an XLS spreadsheet with detailed information on the data sets.
 The XML files defining experiments from the paper are also available in [examples/contrast-sets](../tree/master/examples/contrast-sets) repository folder. In order to reproduce the analyses, please copy the RuleKit jar file into that folder and run
 
 ```
