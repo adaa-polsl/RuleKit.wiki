@@ -66,7 +66,7 @@ where:
 * `ignore_missing` - boolean telling whether missing values should be ignored (by default, a missing value of given attribute is always considered as not fulfilling the condition built upon that attribute); default: false. 
 * `select_best_candidate` - if enabled, the rule of highest quality is returned as a result of growing (instead of the fully grown rule); default: false.
 * `complementary_conditions` - if enabled, complementary conditions in the form `a = !{value}` for nominal attributes are supported; default: false.
-* `mean_based_regression` - enable fast induction of mean-based regression rules instead of default median-based; default: false.
+* `mean_based_regression` - enable fast induction of mean-based regression rules instead of default median-based; default: true.
 * `control_apriori_precision` - when inducing classification rules, verify if candidate precision is higher than apriori precision of the investigated class; default: true.  
 
 Additional parameters concerning user-guided generation of rules are described [in this section](./6-User-guided-induction). 
