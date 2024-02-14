@@ -1,4 +1,4 @@
-RuleKit includes an algorithm for contrast set (CS) identification [Gudyś et al, 2022](https://doi.org/10.48550/arXiv.2204.00497). Currently, the mode is available only through [XML batch interface](./1-Batch-interface).
+RuleKit includes an algorithm for contrast set (CS) identification [Gudyś et al, 2024](https://www.sciencedirect.com/science/article/pii/S0957417424002410?dgcid=author). Currently, the mode is available only through [XML batch interface](./1-Batch-interface).
 
 ## Parameter set definition
 
