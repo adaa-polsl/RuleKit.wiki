@@ -72,7 +72,7 @@ where:
 * `complementary_conditions` - if enabled, complementary conditions in the form `a = !{value}` for nominal attributes are supported; default: false.
 * `mean_based_regression` - enable fast induction of mean-based regression rules instead of default median-based; default: true.
 * `control_apriori_precision` - when inducing classification rules, verify if candidate precision is higher than apriori precision of the investigated class; default: true.
-* `max_rule_count` - maximum number of rules to be generated (for classification data sets it applies to a single class); 0 indicates no limit; default: 0.
+* `max_rule_count` - maximum number of rules to be generated (for classification data sets it applies to a single class); the rules are generated in such a way as to cover at least `1 - max_uncovered_fraction` fraction of examples; 0 indicates no rule limit; default: 0.
 * `approximate_induction` - use an approximate induction heuristic which does not check all possible splits; note: this is an experimental feature and currently works only for classification data sets, results may change in future; default: false.
 * `approximate_bins_count` - maximum number of bins for an attribute evaluated in the approximate induction; default: 100.   
 
