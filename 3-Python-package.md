@@ -1,0 +1,1 @@
+RuleKit-python package is hosted in the separate GitHub repository: [https://github.com/adaa-polsl/RuleKit-python](https://github.com/adaa-polsl/RuleKit-python). Please follow the link for package binaries and a documentation.

@@ -1,0 +1,24 @@
+In contrast to RuleKit 1, where the graphical user interface was provided by the RapidMiner plug-in, the second revision includes a browser application wrapping RuleKit-python. This made configuration of algorithms' parameters and defining expert knowledge more intuitive. New functionalities like visualization of survival function estimates were also added.
+
+The RuleKit 2 GUI is available at [https://rulekit-gui.fly.dev/](https://rulekit-gui.fly.dev/)
+
+## 2.1. Example
+
+In the following subsection we show an example train-test analysis with a use of RuleKit 2 GUI. The investigated dataset is named *bone-marrow* and describes survival of pediatric patients with several hematologic diseases, who were subject to the unmanipulated allogeneic unrelated donor hematopoietic stem cell transplantation. The set in the CSV format required by GUI can be downloaded from ([here](../tree/master/data/bone-marrow-uci.csv)).
+
+The analysis consists of several steps performed on consecutive tabs:
+* Dataset - loading dataset (Figure 2.1),
+* Model - setting model parameters and, optionally, expert's knowledge (Figure 2.2),
+* Rules - investigating resulting rules (Figure 2.3),
+* Evaluation - model evaluation on training and testing sets (Figure 2.4).
+
+
+|:--:| 
+| ![](images/gui-dataset.png) | 
+| Figure 2.1. Loading dataset. |
+| ![](images/gui-model.png) | 
+| Figure 2.2. Setting model parameters and, optionally, expert's knowledge. |
+| ![](images/gui-rules.png) | 
+| Figure 2.3. Investigating resulting rules. |
+| ![](images/gui-evaluation.png) | 
+| Figure 2.4. Model evaluation on training and testing sets. |
