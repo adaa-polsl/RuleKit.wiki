@@ -1,6 +1,6 @@
 In contrast to RuleKit 1, where the graphical user interface was provided by the RapidMiner plug-in, the second revision includes a browser application wrapping RuleKit-python. This made configuration of algorithms' parameters and defining expert knowledge more intuitive. New functionalities like visualization of survival function estimates were also added.
 
-The RuleKit 2 GUI is available at [https://rulekit-gui.fly.dev/](https://rulekit-gui.fly.dev/)
+The RuleKit 2 GUI is available at [https://ruleminer.github.io/rulekit-gui](https://ruleminer.github.io/rulekit-gui)
 
 ## Example
 
